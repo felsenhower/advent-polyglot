@@ -53,7 +53,12 @@ grep -qx '.polyglot/' "$scratch/.gitignore"
 
 # A challenge: the language is assigned, progress is tracked, the lock file is mangled.
 cd "$scratch"
-sed -i 's/^mode = .*/mode = "random"/; s/^languages = .*/languages = ["py"]/; s/^mangle_lock = .*/mangle_lock = true/' polyglot.toml
+cat > polyglot.toml <<'EOF'
+[challenge]
+mode = "random"
+languages = ["py"]
+mangle_lock = true
+EOF
 polyglot challenge init
 if grep -q python polyglot.lock; then
     echo "mangled lock file is readable" >&2
