@@ -15,10 +15,25 @@ RUN apt-get update \
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /uvx /usr/local/bin/
 
+# Dependencies first so that source changes don't invalidate this layer.
+WORKDIR /build
+COPY pyproject.toml uv.lock ./
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_PROJECT_ENVIRONMENT=/opt/polyglot UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy \
+    uv sync --locked --no-dev --no-install-project
+
+COPY src ./src
+RUN --mount=type=cache,target=/root/.cache/uv \
+    UV_PROJECT_ENVIRONMENT=/opt/polyglot UV_PYTHON_DOWNLOADS=never UV_LINK_MODE=copy \
+    uv sync --locked --no-dev --no-editable \
+    && rm -rf /build
+
+ENV PATH=/opt/polyglot/bin:$PATH
+
 # The ubuntu user (uid 1000) ships with the base image.
 RUN install -d -o ubuntu -g ubuntu /home/ubuntu/repo
 
 USER ubuntu
 WORKDIR /home/ubuntu/repo
 
-CMD ["bash"]
+ENTRYPOINT ["polyglot"]

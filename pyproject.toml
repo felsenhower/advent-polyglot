@@ -1,0 +1,16 @@
+[project]
+name = "polyglot"
+version = "0.1.0"
+description = "An Advent of Code multi-language tool"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "toml>=0.10.2",
+]
+
+[project.scripts]
+polyglot = "polyglot.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"

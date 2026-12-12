@@ -45,7 +45,8 @@ jobs:
 
       - name: Smoke test
         run: |
-          docker run --rm polyglot:ci bash -euxc '
+          docker run --rm polyglot:ci --version
+          docker run --rm --entrypoint bash polyglot:ci -euxc '
             test "$(id -u)" = 1000
             test "$(id -un)" = ubuntu
             uv --version
