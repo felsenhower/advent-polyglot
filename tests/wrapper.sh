@@ -29,6 +29,25 @@ source ../../activate.sh
 test "$(polyglot --version)" = "$("$engine" run --rm "$image" --version)"
 ../../polyglot.sh --version
 
+# The working directory must be carried into the container.
+test "$(polyglot exec pwd)" = /home/ubuntu/repo/sub/dir
+
+# Initialize and run a puzzle.
+mkdir -p ../../day01/part1
+cd ../../day01/part1
+polyglot puzzle init py --day 1 --part 1
+test -f meta.toml
+printf '1\n2\n3\n' > example.txt
+test "$(polyglot puzzle run example.txt)" = 6
+polyglot puzzle build
+
+# Arbitrary commands run in the puzzle directory.
+polyglot exec uv add --script main.py toml
+grep -q toml main.py
+test "$(polyglot puzzle run example.txt)" = 6
+test -d "$scratch/.polyglot/cache/uv"
+grep -qx '.polyglot/' "$scratch/.gitignore"
+
 # A second init is refused without --force.
 cd "$scratch"
 if ./polyglot.sh init; then

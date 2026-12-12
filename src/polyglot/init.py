@@ -4,6 +4,7 @@ from pathlib import Path
 
 SCRIPTS = ["polyglot.sh", "activate.sh"]
 CONFIG = "polyglot.toml"
+CACHE_IGNORE = ".polyglot/"
 
 
 def init_repo(target: Path, force: bool) -> int:
@@ -38,6 +39,13 @@ def init_repo(target: Path, force: bool) -> int:
     else:
         config_path.write_text((templates / CONFIG).read_text())
         print(f"wrote {CONFIG}")
+
+    gitignore = target / ".gitignore"
+    text = gitignore.read_text() if gitignore.exists() else ""
+    if CACHE_IGNORE not in text.splitlines():
+        separator = "" if not text or text.endswith("\n") else "\n"
+        gitignore.write_text(f"{text}{separator}{CACHE_IGNORE}\n")
+        print("updated .gitignore")
 
     print("Next: source activate.sh")
     return 0

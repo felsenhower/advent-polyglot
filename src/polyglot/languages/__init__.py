@@ -1,0 +1,14 @@
+from polyglot.errors import PolyglotError
+from polyglot.languages.base import Language
+from polyglot.languages.python import PYTHON
+
+LANGUAGES: tuple[Language, ...] = (PYTHON,)
+
+
+def get_language(name: str) -> Language:
+    key = name.lower()
+    for language in LANGUAGES:
+        if key == language.name or key in language.aliases:
+            return language
+    known = ", ".join(language.name for language in LANGUAGES)
+    raise PolyglotError(f"unknown language '{name}'; known languages: {known}")

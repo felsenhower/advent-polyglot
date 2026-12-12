@@ -44,6 +44,30 @@ source activate.sh
 polyglot --version
 ```
 
+In the following, we'll use the `polyglot` command for all further examples.
+
+## Solving a puzzle
+
+Every puzzle part lives in its own directory, which you can name as you like. Inside it:
+
+```bash
+mkdir -p day-01/part-1 && cd day-01/part-1
+polyglot puzzle init python --day 1 --part 1   # "py" works too; see `polyglot languages`
+polyglot puzzle run example.txt                # build and run your solution
+polyglot puzzle build                          # only build
+```
+
+`puzzle init` writes a template and a `meta.toml` that remembers the language, day and part.
+Solutions read their input from the file given to `puzzle run` (default: `input.txt`).
+
+To run any other command inside the container, in the current directory, use `exec`:
+
+```bash
+polyglot exec uv add --script main.py numpy
+```
+
+Package caches are kept in `.polyglot/cache` (git-ignored), so they survive between runs.
+
 ## Challenges
 
 TODO

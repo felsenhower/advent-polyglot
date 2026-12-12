@@ -63,6 +63,11 @@ jobs:
             git --version
           '
 
+      - name: Unit tests
+        run: |
+          docker run --rm --volume "$PWD/tests:/tests:ro" --entrypoint /opt/polyglot/bin/python \
+            "$IMAGE" -m unittest discover -v -s /tests
+
       - name: Test quick start (podman)
         run: |
           docker save "$IMAGE" | podman load
