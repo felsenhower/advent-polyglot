@@ -4,7 +4,7 @@ Solve [Advent of Code](https://adventofcode.com/) puzzles in a variety of [progr
 
 ## Dependencies
 
-- A docker-compatible container engine (I highly recommend `podman`![^podman])
+- A docker-compatible container engine (I highly recommend `podman`!)
 - A shell, e.g. bash or zsh
 
 ## Quick start
@@ -38,7 +38,7 @@ You can either run `./polyglot.sh` directly or source `activate.sh` once to get 
 ```bash
 ./polyglot.sh --version
 
-# - or: -
+# or:
 
 source activate.sh
 polyglot --version
