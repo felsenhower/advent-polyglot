@@ -51,6 +51,22 @@ test "$(polyglot puzzle run example.txt)" = "$expected"
 test -d "$scratch/.polyglot/cache/uv"
 grep -qx '.polyglot/' "$scratch/.gitignore"
 
+# A challenge: the language is assigned, progress is tracked, the lock file is mangled.
+cd "$scratch"
+sed -i 's/^mode = .*/mode = "random"/; s/^languages = .*/languages = ["py"]/; s/^mangle_lock = .*/mangle_lock = true/' polyglot.toml
+polyglot challenge init
+if grep -q python polyglot.lock; then
+    echo "mangled lock file is readable" >&2
+    exit 1
+fi
+mkdir day02
+cd day02
+polyglot puzzle init --day 2 --part 1
+polyglot puzzle done
+polyglot challenge status | grep -q 'day 02  part 1: python \[done\]'
+polyglot challenge unmangle
+grep -q 'mode = "random"' ../polyglot.lock
+
 # A second init is refused without --force.
 cd "$scratch"
 if ./polyglot.sh init; then

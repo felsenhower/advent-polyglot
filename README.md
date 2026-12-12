@@ -70,11 +70,30 @@ Package caches are kept in `.polyglot/cache` (git-ignored), so they survive betw
 
 ## Challenges
 
-TODO
+By default, you can solve every puzzle in any language you like. Challenges add constraints.
+Configure them in `polyglot.toml`, then run `polyglot challenge init` to create `polyglot.lock`, which stores your progress and choices.
+
+| `mode`   | Behavior                                                                                         |
+| -------- | ------------------------------------------------------------------------------------------------ |
+| `free`   | No restrictions. You pass the language to `puzzle init`.                                         |
+| `random` | Every puzzle is assigned a random language from `languages`, evenly spread. Omit the language.   |
+| `pool`   | You choose, but each language in `languages` can only be used `uses_per_language` times.         |
+
+`part_language` decides whether both parts of a day must use the `same` language, `different` languages, or `free` (no rule).
+`days` selects the classic 25-day or the newer 12-day event.
+
+```bash
+polyglot puzzle init --day 3 --part 1    # random mode: uses the assigned language
+polyglot puzzle done                     # mark the puzzle as solved
+polyglot challenge status                # progress so far (assignments of untouched days stay hidden)
+```
+
+Restrictions can be bypassed with `puzzle init --force`; such puzzles are marked as forced and don't use up pool entries.
+With `mangle_lock = true` (or `polyglot challenge mangle`), `polyglot.lock` is base64-encoded, so you can't spoil yourself when looking at a diff. `polyglot challenge unmangle` reverts that.
 
 ## Supported Programming Languages
 
-TODO
+- Python
 
 ## Building the Container Locally
 

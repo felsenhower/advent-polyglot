@@ -5,6 +5,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from polyglot.errors import PolyglotError
+from polyglot.game import init_challenge, mark_done, set_mangled, show_status
 from polyglot.init import init_repo
 from polyglot.languages import LANGUAGES
 from polyglot.paths import find_root
@@ -47,6 +48,26 @@ def _puzzle_run(args: argparse.Namespace) -> int:
     return run_puzzle(Path.cwd().resolve(), find_root(), args.input)
 
 
+def _puzzle_done(args: argparse.Namespace) -> int:
+    return mark_done(Path.cwd().resolve(), find_root())
+
+
+def _challenge_init(args: argparse.Namespace) -> int:
+    return init_challenge(find_root(), args.force)
+
+
+def _challenge_status(args: argparse.Namespace) -> int:
+    return show_status(find_root())
+
+
+def _challenge_mangle(args: argparse.Namespace) -> int:
+    return set_mangled(find_root(), True)
+
+
+def _challenge_unmangle(args: argparse.Namespace) -> int:
+    return set_mangled(find_root(), False)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="polyglot")
     parser.add_argument("--version", action="version", version=version("polyglot"))
@@ -70,7 +91,7 @@ def build_parser() -> argparse.ArgumentParser:
     puzzle_init.add_argument("language", nargs="?", help="language name or alias")
     puzzle_init.add_argument("--day", type=int, required=True)
     puzzle_init.add_argument("--part", type=int, required=True)
-    puzzle_init.add_argument("--force", action="store_true", help="initialize again")
+    puzzle_init.add_argument("--force", action="store_true", help="ignore challenge restrictions and initialize again")
     puzzle_init.set_defaults(handler=_puzzle_init)
 
     puzzle_build = puzzle_commands.add_parser("build", help="build the solution")
@@ -79,6 +100,25 @@ def build_parser() -> argparse.ArgumentParser:
     puzzle_run = puzzle_commands.add_parser("run", help="build and run the solution")
     puzzle_run.add_argument("input", nargs="?", default="input.txt", help="input file")
     puzzle_run.set_defaults(handler=_puzzle_run)
+
+    puzzle_done = puzzle_commands.add_parser("done", help="mark the puzzle as solved")
+    puzzle_done.set_defaults(handler=_puzzle_done)
+
+    challenge = subparsers.add_parser("challenge", help="manage the challenge mode and progress")
+    challenge_commands = challenge.add_subparsers(dest="challenge_command", required=True)
+
+    challenge_init = challenge_commands.add_parser("init", help="create polyglot.lock")
+    challenge_init.add_argument("--force", action="store_true", help="replace an existing lock file")
+    challenge_init.set_defaults(handler=_challenge_init)
+
+    challenge_status = challenge_commands.add_parser("status", help="show the progress")
+    challenge_status.set_defaults(handler=_challenge_status)
+
+    challenge_mangle = challenge_commands.add_parser("mangle", help="base64-encode polyglot.lock")
+    challenge_mangle.set_defaults(handler=_challenge_mangle)
+
+    challenge_unmangle = challenge_commands.add_parser("unmangle", help="make polyglot.lock readable")
+    challenge_unmangle.set_defaults(handler=_challenge_unmangle)
 
     return parser
 

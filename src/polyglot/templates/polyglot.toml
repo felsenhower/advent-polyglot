@@ -1,2 +1,28 @@
 # Polyglot configuration.
 # The directory containing this file is the repository root that gets mounted into the container.
+
+[event]
+# 25 (classic format) or 12 (format since 2025).
+days = 12
+
+[challenge]
+# When you've configured the values below to your liking, run `polyglot challenge init`.
+# This is not required for the "free" mode, but adds progress tracking.
+
+# free:   no restrictions, you choose the language of every puzzle.
+# random: every puzzle is assigned a random language from `languages`.
+# pool:   you choose, but each language in `languages` can only be used `uses_per_language` times.
+mode = "free"
+
+# Selected languages
+languages = [
+    "python",
+]
+
+# Languages for the two parts of a day: "same", "different", or "free" (no rule).
+part_language = "free"
+
+# Store polyglot.lock base64-encoded, so that you can't spoil yourself when reviewing a diff.
+mangle_lock = false
+
+# uses_per_language = 1

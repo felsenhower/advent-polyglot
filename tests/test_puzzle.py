@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 
 from polyglot.errors import PolyglotError
+from polyglot.meta import META_NAME, Meta, load_meta, save_meta
 from polyglot.paths import CONFIG_NAME, find_root
-from polyglot.puzzle import META_NAME, Meta, load_meta, save_meta
 
 
 class MetaTest(unittest.TestCase):
