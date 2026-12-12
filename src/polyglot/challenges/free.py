@@ -12,7 +12,7 @@ class FreeChallenge(Challenge):
             other = other_language(puzzles, day, part)
             if other:
                 return other
-        raise PolyglotError("a language is required")
+        raise PolyglotError("a language is required; pass --language")
 
     def violation(
         self, state: dict[str, Any], puzzles: Puzzles, day: int, part: int, language: str

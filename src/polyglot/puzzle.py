@@ -25,6 +25,7 @@ def init_puzzle(
 
     plan = plan_puzzle(root, day, part, language_name, force)
     language = get_language(plan.language)
+    directory.mkdir(parents=True, exist_ok=True)
     language.initialize(directory, tool_env(root))
     save_meta(
         directory,

@@ -36,8 +36,8 @@ def _exec(args: argparse.Namespace) -> int:
 
 
 def _puzzle_init(args: argparse.Namespace) -> int:
-    directory = Path.cwd().resolve()
-    return init_puzzle(directory, find_root(), args.language, args.day, args.part, args.force)
+    directory = (Path.cwd() / args.directory).resolve()
+    return init_puzzle(directory, find_root(directory), args.language, args.day, args.part, args.force)
 
 
 def _puzzle_build(args: argparse.Namespace) -> int:
@@ -74,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="subcommand")
 
     init = subparsers.add_parser("init", help="set up the current directory")
-    init.add_argument("--force", action="store_true", help="overwrite the wrapper scripts")
+    init.add_argument("-f", "--force", action="store_true", help="overwrite the wrapper scripts")
     init.set_defaults(handler=_init)
 
     languages = subparsers.add_parser("languages", help="list supported languages")
@@ -88,10 +88,11 @@ def build_parser() -> argparse.ArgumentParser:
     puzzle_commands = puzzle.add_subparsers(dest="puzzle_command", required=True)
 
     puzzle_init = puzzle_commands.add_parser("init", help="create a solution template")
-    puzzle_init.add_argument("language", nargs="?", help="language name or alias")
-    puzzle_init.add_argument("--day", type=int, required=True)
-    puzzle_init.add_argument("--part", type=int, required=True)
-    puzzle_init.add_argument("--force", action="store_true", help="ignore challenge restrictions and initialize again")
+    puzzle_init.add_argument("directory", nargs="?", default=".", help="puzzle directory, created if missing (default: current)")
+    puzzle_init.add_argument("-l", "--language", help="language name or alias")
+    puzzle_init.add_argument("-d", "--day", type=int, required=True)
+    puzzle_init.add_argument("-p", "--part", type=int, required=True)
+    puzzle_init.add_argument("-f", "--force", action="store_true", help="ignore challenge restrictions and initialize again")
     puzzle_init.set_defaults(handler=_puzzle_init)
 
     puzzle_build = puzzle_commands.add_parser("build", help="build the solution")
@@ -108,7 +109,7 @@ def build_parser() -> argparse.ArgumentParser:
     challenge_commands = challenge.add_subparsers(dest="challenge_command", required=True)
 
     challenge_init = challenge_commands.add_parser("init", help="create polyglot.lock")
-    challenge_init.add_argument("--force", action="store_true", help="replace an existing lock file")
+    challenge_init.add_argument("-f", "--force", action="store_true", help="replace an existing lock file")
     challenge_init.set_defaults(handler=_challenge_init)
 
     challenge_status = challenge_commands.add_parser("status", help="show the progress")

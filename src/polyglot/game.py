@@ -117,7 +117,7 @@ def plan_puzzle(root: Path, day: int, part: int, requested: str | None, force: b
                 f"mode '{config.mode}' needs {LOCK_NAME}; run `polyglot challenge init` first"
             )
         if language is None:
-            raise PolyglotError("a language is required")
+            raise PolyglotError("a language is required; pass --language")
         return Plan(language, False, None)
 
     if puzzle_key(day, part) in lock.puzzles and not force:

@@ -35,7 +35,7 @@ test "$(polyglot exec pwd)" = /home/ubuntu/repo/sub/dir
 # Initialize and run a puzzle.
 mkdir -p ../../day01/part1
 cd ../../day01/part1
-polyglot puzzle init py --day 1 --part 1
+polyglot puzzle init --language py --day 1 --part 1
 test -f meta.toml
 test -f .gitignore
 test ! -e .git
@@ -51,10 +51,9 @@ test "$(polyglot puzzle run example.txt)" = "$expected"
 test -d "$scratch/.polyglot/cache/uv"
 grep -qx '.polyglot/' "$scratch/.gitignore"
 
-# Rust.
-mkdir ../rust
+# Rust, in a directory that is created on the fly.
+polyglot puzzle init -l rs -d 1 -p 1 ../rust
 cd ../rust
-polyglot puzzle init rs --day 1 --part 1
 test -f Cargo.toml
 test -f .gitignore
 test ! -e .git
@@ -75,9 +74,8 @@ if grep -q python polyglot.lock; then
     echo "mangled lock file is readable" >&2
     exit 1
 fi
-mkdir day02
+polyglot puzzle init --day 2 --part 1 day02
 cd day02
-polyglot puzzle init --day 2 --part 1
 polyglot puzzle done
 polyglot challenge status | grep -q 'day 02  part 1: python \[done\]'
 polyglot challenge unmangle

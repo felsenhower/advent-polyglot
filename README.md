@@ -48,16 +48,17 @@ In the following, we'll use the `polyglot` command for all further examples.
 
 ## Solving a puzzle
 
-Every puzzle part lives in its own directory, which you can name as you like. Inside it:
+Every puzzle part lives in its own directory, which you can name as you like. `puzzle init` creates it:
 
 ```bash
-$ mkdir day-01-part-1 && cd day-01-part-1
-$ polyglot puzzle init py --day 1 --part 1  # "py" works too; see `polyglot languages`
+$ polyglot puzzle init --language python --day 1 --part 1 day-01-part-1  # "py" works too; see `polyglot languages`
+$ cd day-01-part-1
 $ polyglot puzzle run example.txt           # build and run your solution
 $ polyglot puzzle build                     # only build
 ```
 
 `puzzle init` writes a template and a `meta.toml` that remembers the language, day and part.
+Without a directory argument, it initializes the current directory.
 Solutions read their input from the file given to `puzzle run` (default: `input.txt`).
 
 To run any other command inside the container, in the current directory, use `exec`:
@@ -75,7 +76,7 @@ Configure them in `polyglot.toml`, then run `polyglot challenge init` to create 
 
 | `mode`   | Behavior                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------ |
-| `free`   | No restrictions. You pass the language to `puzzle init`.                                         |
+| `free`   | No restrictions. You pass the language to `puzzle init` with `--language`.                     |
 | `random` | Every puzzle is assigned a random language from `languages`, evenly spread. Omit the language.   |
 | `pool`   | You choose, but each language in `languages` can only be used `uses_per_language` times.         |
 
