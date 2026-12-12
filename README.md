@@ -94,6 +94,7 @@ With `mangle_lock = true` (or `polyglot challenge mangle`), `polyglot.lock` is b
 ## Supported Programming Languages
 
 - Python
+- Rust
 
 ## Building the Container Locally
 

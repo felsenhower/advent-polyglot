@@ -11,6 +11,7 @@ def tool_env(root: Path) -> dict[str, str]:
     """Environment for child processes, with package caches redirected into the repository."""
     cache = root / ".polyglot" / "cache"
     caches = {
+        "CARGO_HOME": cache / "cargo",
         "UV_CACHE_DIR": cache / "uv",
         "UV_PYTHON_INSTALL_DIR": cache / "uv-python",
         "XDG_CACHE_HOME": cache / "xdg",

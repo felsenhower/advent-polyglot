@@ -51,6 +51,17 @@ test "$(polyglot puzzle run example.txt)" = "$expected"
 test -d "$scratch/.polyglot/cache/uv"
 grep -qx '.polyglot/' "$scratch/.gitignore"
 
+# Rust.
+mkdir ../rust
+cd ../rust
+polyglot puzzle init rs --day 1 --part 1
+test -f Cargo.toml
+test -f .gitignore
+test ! -e .git
+cp ../part1/example.txt .
+polyglot puzzle build
+test "$(polyglot puzzle run example.txt)" = "$expected"
+
 # A challenge: the language is assigned, progress is tracked, the lock file is mangled.
 cd "$scratch"
 cat > polyglot.toml <<'EOF'

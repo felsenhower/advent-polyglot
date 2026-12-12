@@ -17,6 +17,7 @@ mode = "free"
 # Selected languages
 languages = [
     "python",
+    # "rust",
 ]
 
 # Languages for the two parts of a day: "same", "different", or "free" (no rule).

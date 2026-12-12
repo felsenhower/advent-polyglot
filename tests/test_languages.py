@@ -3,6 +3,7 @@ import unittest
 from polyglot.errors import PolyglotError
 from polyglot.languages import get_language
 from polyglot.languages.python import PYTHON
+from polyglot.languages.rust import RUST
 
 
 class RegistryTest(unittest.TestCase):
@@ -10,7 +11,8 @@ class RegistryTest(unittest.TestCase):
         self.assertIs(get_language("python"), PYTHON)
         self.assertIs(get_language("py"), PYTHON)
         self.assertIs(get_language("PY"), PYTHON)
+        self.assertIs(get_language("rs"), RUST)
 
     def test_unknown_language(self) -> None:
-        with self.assertRaisesRegex(PolyglotError, "known languages: python"):
+        with self.assertRaisesRegex(PolyglotError, "known languages: python, rust"):
             get_language("cobol")

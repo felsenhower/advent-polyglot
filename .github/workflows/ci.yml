@@ -59,6 +59,7 @@ jobs:
             uv --version
             python3 --version
             gcc --version
+            cargo --version
             make --version
             git --version
           '
