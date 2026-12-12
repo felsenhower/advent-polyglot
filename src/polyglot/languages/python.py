@@ -4,7 +4,7 @@ from pathlib import Path
 from polyglot.languages.base import Language, scaffold, template_dir
 
 ENTRY_FILE = "main.py"
-UV_INIT = ("uv", "init", "--app", "--no-package", "--no-readme", "--no-workspace", "--vcs=git")
+UV_INIT = ("uv", "init", "--app", "--no-package", "--no-readme", "--no-workspace", "--vcs=git", "--name", "main")
 
 
 def _init(directory: Path, env: Mapping[str, str]) -> None:
