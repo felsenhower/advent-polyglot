@@ -18,7 +18,8 @@ def _init(args: argparse.Namespace) -> int:
 
 def _languages(args: argparse.Namespace) -> int:
     for language in LANGUAGES:
-        print(", ".join((language.name, *language.aliases)))
+        aliases = f" (aliases: {', '.join(language.aliases)})" if language.aliases else ""
+        print(f"{language.name}{aliases}")
     return 0
 
 
