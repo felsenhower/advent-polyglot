@@ -30,6 +30,10 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 ENV PATH=/opt/polyglot/bin:$PATH
 
+# `polyglot init` pins this image reference into the generated wrapper.
+ARG POLYGLOT_IMAGE=polyglot:dev
+ENV POLYGLOT_IMAGE=$POLYGLOT_IMAGE
+
 # The ubuntu user (uid 1000) ships with the base image.
 RUN install -d -o ubuntu -g ubuntu /home/ubuntu/repo
 

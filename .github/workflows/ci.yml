@@ -33,20 +33,27 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
 
+      # The reference that `polyglot init` pins into the generated wrapper.
+      - name: Compute image reference
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then tag="${GITHUB_REF_NAME#v}"; else tag=latest; fi
+          echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}:$tag" >> "$GITHUB_ENV"
+
       - name: Build
         uses: docker/build-push-action@v7
         with:
           context: .
           file: docker/Dockerfile
           load: true
-          tags: polyglot:ci
+          tags: ${{ env.IMAGE }}
+          build-args: POLYGLOT_IMAGE=${{ env.IMAGE }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Smoke test
         run: |
-          docker run --rm polyglot:ci --version
-          docker run --rm --entrypoint bash polyglot:ci -euxc '
+          docker run --rm "$IMAGE" --version
+          docker run --rm --entrypoint bash "$IMAGE" -euxc '
             test "$(id -u)" = 1000
             test "$(id -un)" = ubuntu
             uv --version
@@ -55,6 +62,17 @@ jobs:
             make --version
             git --version
           '
+
+      - name: Test quick start (podman)
+        run: |
+          docker save "$IMAGE" | podman load
+          tests/wrapper.sh podman "$IMAGE"
+
+      # With podman gone, the generated wrapper falls back to docker.
+      - name: Test quick start (docker)
+        run: |
+          sudo rm -f "$(command -v podman)"
+          tests/wrapper.sh docker "$IMAGE"
 
       - name: Log in to ghcr.io
         if: github.event_name != 'pull_request'
@@ -73,4 +91,5 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: POLYGLOT_IMAGE=${{ env.IMAGE }}
           cache-from: type=gha
