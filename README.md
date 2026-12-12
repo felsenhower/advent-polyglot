@@ -63,7 +63,7 @@ Solutions read their input from the file given to `puzzle run` (default: `input.
 To run any other command inside the container, in the current directory, use `exec`:
 
 ```bash
-polyglot exec uv add --script main.py numpy
+polyglot exec uv add numpy
 ```
 
 Package caches are kept in `.polyglot/cache` (git-ignored), so they survive between runs.

@@ -38,13 +38,14 @@ cd ../../day01/part1
 polyglot puzzle init py --day 1 --part 1
 test -f meta.toml
 printf '1\n2\n3\n' > example.txt
-test "$(polyglot puzzle run example.txt)" = 6
+expected=$'0 1\n1 2\n2 3'
+test "$(polyglot puzzle run example.txt)" = "$expected"
 polyglot puzzle build
 
 # Arbitrary commands run in the puzzle directory.
-polyglot exec uv add --script main.py toml
-grep -q toml main.py
-test "$(polyglot puzzle run example.txt)" = 6
+polyglot exec uv add toml
+grep -q toml pyproject.toml
+test "$(polyglot puzzle run example.txt)" = "$expected"
 test -d "$scratch/.polyglot/cache/uv"
 grep -qx '.polyglot/' "$scratch/.gitignore"
 

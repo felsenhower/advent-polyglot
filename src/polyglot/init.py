@@ -4,7 +4,7 @@ from pathlib import Path
 
 SCRIPTS = ["polyglot.sh", "activate.sh"]
 CONFIG = "polyglot.toml"
-CACHE_IGNORE = ".polyglot/"
+GITIGNORE_ENTRIES = (".polyglot/", ".venv/", "__pycache__/")
 
 
 def init_repo(target: Path, force: bool) -> int:
@@ -42,9 +42,10 @@ def init_repo(target: Path, force: bool) -> int:
 
     gitignore = target / ".gitignore"
     text = gitignore.read_text() if gitignore.exists() else ""
-    if CACHE_IGNORE not in text.splitlines():
+    missing = [entry for entry in GITIGNORE_ENTRIES if entry not in text.splitlines()]
+    if missing:
         separator = "" if not text or text.endswith("\n") else "\n"
-        gitignore.write_text(f"{text}{separator}{CACHE_IGNORE}\n")
+        gitignore.write_text(text + separator + "".join(f"{entry}\n" for entry in missing))
         print("updated .gitignore")
 
     print("Next: source activate.sh")

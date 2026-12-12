@@ -1,15 +1,10 @@
 import sys
 from pathlib import Path
 
-
-def solve(text: str) -> object:
-    # Placeholder: sums all whitespace-separated integers.
-    return sum(int(token) for token in text.split())
-
-
-def main() -> None:
-    print(solve(Path(sys.argv[1]).read_text()))
-
+def main():
+    puzzle = Path(sys.argv[1]).read_text().strip().splitlines()
+    for i, line in enumerate(puzzle):
+        print(i, line)
 
 if __name__ == "__main__":
     main()
