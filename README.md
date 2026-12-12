@@ -11,14 +11,14 @@ Solve [Advent of Code](https://adventofcode.com/) puzzles in a variety of [progr
 
 Go to the directory in which you want to solve the Advent of Code puzzles. To initialize `polyglot`, simply run:
 
-```bash
+```shell
 # Podman
-podman run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
+$ podman run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
     --userns=keep-id:uid=1000,gid=1000 --user ubuntu \
     ghcr.io/felsenhower/advent-polyglot init
 
 # Docker
-docker run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
+$ docker run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
     --user "$(id -u):$(id -g)" \
     ghcr.io/felsenhower/advent-polyglot init
 ```
@@ -35,13 +35,13 @@ This will create the following files:
 
 You can either run `./polyglot.sh` directly or source `activate.sh` once to get the `polyglot` command on your shell, even in all subdirectories.
 
-```bash
-./polyglot.sh --version
+```shell
+$ ./polyglot.sh --version
 
 # or:
 
-source activate.sh
-polyglot --version
+$ source activate.sh
+$ polyglot --version
 ```
 
 In the following, we'll use the `polyglot` command for all further examples.
@@ -51,10 +51,10 @@ In the following, we'll use the `polyglot` command for all further examples.
 Every puzzle part lives in its own directory, which you can name as you like. Inside it:
 
 ```bash
-mkdir day-01-part-1 && cd day-01-part-1
-polyglot puzzle init py --day 1 --part 1  # "py" works too; see `polyglot languages`
-polyglot puzzle run example.txt           # build and run your solution
-polyglot puzzle build                     # only build
+$ mkdir day-01-part-1 && cd day-01-part-1
+$ polyglot puzzle init py --day 1 --part 1  # "py" works too; see `polyglot languages`
+$ polyglot puzzle run example.txt           # build and run your solution
+$ polyglot puzzle build                     # only build
 ```
 
 `puzzle init` writes a template and a `meta.toml` that remembers the language, day and part.
@@ -63,7 +63,7 @@ Solutions read their input from the file given to `puzzle run` (default: `input.
 To run any other command inside the container, in the current directory, use `exec`:
 
 ```bash
-polyglot exec uv add numpy
+$ polyglot exec uv add numpy
 ```
 
 Package caches are kept in `.polyglot/cache` (git-ignored), so they survive between runs.
@@ -83,9 +83,9 @@ Configure them in `polyglot.toml`, then run `polyglot challenge init` to create 
 `days` selects the classic 25-day or the newer 12-day event.
 
 ```bash
-polyglot puzzle init --day 3 --part 1    # random mode: uses the assigned language
-polyglot puzzle done                     # mark the puzzle as solved
-polyglot challenge status                # progress so far (assignments of untouched days stay hidden)
+$ polyglot puzzle init --day 3 --part 1    # random mode: uses the assigned language
+$ polyglot puzzle done                     # mark the puzzle as solved
+$ polyglot challenge status                # progress so far (assignments of untouched days stay hidden)
 ```
 
 Restrictions can be bypassed with `puzzle init --force`; such puzzles are marked as forced and don't use up pool entries.
@@ -110,7 +110,7 @@ $ podman build --file docker/Dockerfile --tag polyglot:dev .
 Next, modify the command from the [Quick Start](#quick-start) to use your locally built image:
 
 ```shell
-podman run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
+$ podman run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
     --userns=keep-id:uid=1000,gid=1000 --user ubuntu \
     polyglot:dev init
 ```
