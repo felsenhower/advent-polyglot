@@ -7,7 +7,7 @@ Solve [Advent of Code](https://adventofcode.com/) puzzles in a variety of [progr
 - A docker-compatible container engine (I highly recommend `podman`!)
 - A shell, e.g. bash or zsh
 
-## Quick start
+## Quick Start
 
 Go to the directory in which you want to solve the Advent of Code puzzles. To initialize `polyglot`, simply run:
 
@@ -51,10 +51,10 @@ In the following, we'll use the `polyglot` command for all further examples.
 Every puzzle part lives in its own directory, which you can name as you like. Inside it:
 
 ```bash
-mkdir -p day-01/part-1 && cd day-01/part-1
-polyglot puzzle init python --day 1 --part 1   # "py" works too; see `polyglot languages`
-polyglot puzzle run example.txt                # build and run your solution
-polyglot puzzle build                          # only build
+mkdir day-01-part-1 && cd day-01-part-1
+polyglot puzzle init py --day 1 --part 1  # "py" works too; see `polyglot languages`
+polyglot puzzle run example.txt           # build and run your solution
+polyglot puzzle build                     # only build
 ```
 
 `puzzle init` writes a template and a `meta.toml` that remembers the language, day and part.
@@ -75,3 +75,23 @@ TODO
 ## Supported Programming Languages
 
 TODO
+
+## Building the Container Locally
+
+If you want to modify the image and build it locally, you can do that:
+
+```shell
+$ git clone https://github.com/felsenhower/advent-polyglot.git
+$ cd advent-polyglot
+$ podman build --file docker/Dockerfile --tag polyglot:dev .
+```
+
+(Or use `docker build` with the same arguments.) The tag `polyglot:dev` is what `polyglot init` pins into the generated `polyglot.sh` by default, so no build arguments are needed.
+
+Next, modify the command from the [Quick Start](#quick-start) to use your locally built image:
+
+```shell
+podman run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
+    --userns=keep-id:uid=1000,gid=1000 --user ubuntu \
+    polyglot:dev init
+```
