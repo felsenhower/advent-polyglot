@@ -14,9 +14,6 @@ common=(--rm --volume "$PWD:/home/ubuntu/repo" --workdir /home/ubuntu/repo)
 if [[ "$engine" == podman ]]; then
     "$engine" run "${common[@]}" --userns=keep-id:uid=1000,gid=1000 --user ubuntu "$image" init
 else
-    "$engine" info --format '{{.SecurityOptions}}' || true
-    ls -ld "$PWD"
-    "$engine" run "${common[@]}" --user "$(id -u):$(id -g)" --entrypoint bash "$image" -c 'id; ls -ld .; touch probe' || true
     "$engine" run "${common[@]}" --user "$(id -u):$(id -g)" "$image" init
 fi
 

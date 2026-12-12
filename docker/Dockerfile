@@ -35,7 +35,8 @@ ARG POLYGLOT_IMAGE=polyglot:dev
 ENV POLYGLOT_IMAGE=$POLYGLOT_IMAGE
 
 # The ubuntu user (uid 1000) ships with the base image.
-RUN install -d -o ubuntu -g ubuntu /home/ubuntu/repo
+# Its home is 0750 by default, which blocks absolute paths into the repo mount for other uids.
+RUN chmod 0755 /home/ubuntu && install -d -o ubuntu -g ubuntu /home/ubuntu/repo
 
 USER ubuntu
 WORKDIR /home/ubuntu/repo
