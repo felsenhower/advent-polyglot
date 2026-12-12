@@ -6,6 +6,7 @@ from pathlib import Path
 
 from polyglot.errors import PolyglotError
 from polyglot.game import init_challenge, mark_done, set_mangled, show_status
+from polyglot.inference import resolve_day_part
 from polyglot.init import init_repo
 from polyglot.languages import LANGUAGES
 from polyglot.paths import find_root
@@ -37,7 +38,9 @@ def _exec(args: argparse.Namespace) -> int:
 
 def _puzzle_init(args: argparse.Namespace) -> int:
     directory = (Path.cwd() / args.directory).resolve()
-    return init_puzzle(directory, find_root(directory), args.language, args.day, args.part, args.force)
+    root = find_root(directory)
+    day, part = resolve_day_part(directory, args.day, args.part, not args.no_confirm)
+    return init_puzzle(directory, root, args.language, day, part, args.force)
 
 
 def _puzzle_build(args: argparse.Namespace) -> int:
@@ -90,8 +93,9 @@ def build_parser() -> argparse.ArgumentParser:
     puzzle_init = puzzle_commands.add_parser("init", help="create a solution template")
     puzzle_init.add_argument("directory", nargs="?", default=".", help="puzzle directory, created if missing (default: current)")
     puzzle_init.add_argument("-l", "--language", help="language name or alias")
-    puzzle_init.add_argument("-d", "--day", type=int, required=True)
-    puzzle_init.add_argument("-p", "--part", type=int, required=True)
+    puzzle_init.add_argument("-d", "--day", type=int, help="default: from the directory name")
+    puzzle_init.add_argument("-p", "--part", type=int, help="default: from the directory name")
+    puzzle_init.add_argument("--no-confirm", action="store_true", help="don't ask whether a day and part read from the directory name are correct")
     puzzle_init.add_argument("-f", "--force", action="store_true", help="ignore challenge restrictions and initialize again")
     puzzle_init.set_defaults(handler=_puzzle_init)
 

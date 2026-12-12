@@ -61,6 +61,19 @@ cp ../part1/example.txt .
 polyglot puzzle build
 test "$(polyglot puzzle run example.txt)" = "$expected"
 
+# Day and part are inferred from the directory name; without a terminal, confirming is impossible.
+polyglot puzzle init -l py --no-confirm ../day-03-part-2
+grep -qx 'day = 3' ../day-03-part-2/meta.toml
+grep -qx 'part = 2' ../day-03-part-2/meta.toml
+polyglot puzzle init -l py --no-confirm ../2026-05-1
+grep -qx 'day = 5' ../2026-05-1/meta.toml
+grep -qx 'part = 1' ../2026-05-1/meta.toml
+if echo y | polyglot puzzle init -l py ../day-04-part-1; then
+    echo "init without a terminal unexpectedly succeeded" >&2
+    exit 1
+fi
+test ! -e ../day-04-part-1
+
 # A challenge: the language is assigned, progress is tracked, the lock file is mangled.
 cd "$scratch"
 cat > polyglot.toml <<'EOF'

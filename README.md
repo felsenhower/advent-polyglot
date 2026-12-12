@@ -51,10 +51,13 @@ In the following, we'll use the `polyglot` command for all further examples.
 Every puzzle part lives in its own directory, which you can name as you like. `puzzle init` creates it:
 
 ```bash
-$ polyglot puzzle init --language python --day 1 --part 1 day-01-part-1  # "py" works too; see `polyglot languages`
+$ polyglot puzzle init -l python day-01-part-1 # "py" works too; see `polyglot languages`
+Detected day 1, part 1 from 'day-01-part-1'. Correct? [Y/n] 
+Initialized project `day-01-part-1`
+Initialized day 1 part 1 for python (main.py).
 $ cd day-01-part-1
-$ polyglot puzzle run example.txt           # build and run your solution
-$ polyglot puzzle build                     # only build
+$ polyglot puzzle run example.txt              # build and run your solution
+$ polyglot puzzle build                        # only build
 ```
 
 `puzzle init` writes a template and a `meta.toml` that remembers the language, day and part.
