@@ -37,6 +37,8 @@ mkdir -p ../../day01/part1
 cd ../../day01/part1
 polyglot puzzle init py --day 1 --part 1
 test -f meta.toml
+test -f .gitignore
+test ! -e .git
 printf '1\n2\n3\n' > example.txt
 expected=$'0 1\n1 2\n2 3'
 test "$(polyglot puzzle run example.txt)" = "$expected"
