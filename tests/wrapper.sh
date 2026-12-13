@@ -81,6 +81,18 @@ cp ../part1/example.txt .
 polyglot puzzle build
 check_output Bash
 
+# C, built by make; the binary is ignored by git and removed by `make clean`.
+polyglot puzzle init -l c -d 1 -p 1 ../c
+cd ../c
+test -f Makefile
+grep -qx main .gitignore
+cp ../part1/example.txt .
+polyglot puzzle build
+test -x main
+check_output C
+polyglot exec make clean
+test ! -e main
+
 # Day and part are inferred from the directory name; without a terminal, confirming is impossible.
 polyglot puzzle init -l py --no-confirm ../day-03-part-2
 grep -qx 'day = 3' ../day-03-part-2/meta.toml

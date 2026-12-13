@@ -14,5 +14,5 @@ class RegistryTest(unittest.TestCase):
         self.assertIs(get_language("rs"), RUST)
 
     def test_unknown_language(self) -> None:
-        with self.assertRaisesRegex(PolyglotError, "known languages: bash, python, rust, typst"):
+        with self.assertRaisesRegex(PolyglotError, "known languages: bash, c, python, rust, typst"):
             get_language("cobol")

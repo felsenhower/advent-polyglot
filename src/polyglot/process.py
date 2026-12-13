@@ -3,6 +3,7 @@ import subprocess
 from collections.abc import Mapping, Sequence
 from contextlib import nullcontext
 from pathlib import Path
+from typing import IO
 
 from polyglot.errors import PolyglotError
 
@@ -37,10 +38,11 @@ def run(
     cwd: Path,
     env: Mapping[str, str],
     stdin_path: Path | None = None,
+    stdout: IO[str] | None = None,
 ) -> int:
-    """Run a command, inheriting stdout/stderr, and return its exit code."""
+    """Run a command, inheriting stdout/stderr unless given, and return its exit code."""
     try:
         with open(stdin_path) if stdin_path else nullcontext() as stdin:
-            return subprocess.run(command, cwd=cwd, env=env, stdin=stdin).returncode
+            return subprocess.run(command, cwd=cwd, env=env, stdin=stdin, stdout=stdout).returncode
     except FileNotFoundError:
         raise PolyglotError(f"command not found: {command[0]}") from None

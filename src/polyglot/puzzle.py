@@ -52,7 +52,8 @@ def run_puzzle(directory: Path, root: Path, input_name: str) -> int:
 
     env = tool_env(root)
     if language.build is not None:
-        code = run(language.build, directory, env)
+        # Keep stdout clean for the solution's output.
+        code = run(language.build, directory, env, stdout=sys.stderr)
         if code != 0:
             return code
 

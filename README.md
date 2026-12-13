@@ -98,6 +98,7 @@ With `mangle_lock = true` (or `polyglot challenge mangle`), `polyglot.lock` is b
 ## Supported Programming Languages
 
 - Bash
+- C
 - Python
 - Rust
 - Typst
