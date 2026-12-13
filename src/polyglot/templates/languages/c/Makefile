@@ -1,4 +1,4 @@
-CFLAGS = -Wall -Wextra -O2
+CFLAGS = -std=c23 -Wall -Wextra -Wpedantic -O3 -g -fsanitize=address
 
 main: main.c
 
