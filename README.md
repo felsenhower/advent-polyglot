@@ -12,6 +12,18 @@ Solve [Advent of Code](https://adventofcode.com/) puzzles in a variety of [progr
 Go to the directory in which you want to solve the Advent of Code puzzles. To initialize `polyglot`, simply run:
 
 ```shell
+$ curl -LsSf https://raw.githubusercontent.com/felsenhower/advent-polyglot/refs/heads/main/init.sh | sh
+```
+
+The script uses `podman` if it is installed and `docker` otherwise. It always pulls the image version that belongs to the script. To use a specific release, take the script from its tag instead:
+
+```shell
+$ curl -LsSf https://raw.githubusercontent.com/felsenhower/advent-polyglot/refs/tags/v0.1.0/init.sh | sh
+```
+
+If you'd rather not pipe a script into your shell, run the container yourself. The image reference without a tag means `latest`; add `:0.1.0` (or any other [version](#versions)) to pin a release:
+
+```shell
 # Podman
 $ podman run --rm --volume "$PWD":/home/ubuntu/repo --workdir /home/ubuntu/repo \
     --userns=keep-id:uid=1000,gid=1000 --user ubuntu \
@@ -45,6 +57,17 @@ $ polyglot --version
 ```
 
 In the following, we'll use the `polyglot` command for all further examples.
+
+### Versions
+
+The image and the tool share one version (see `pyproject.toml`), and every release is published as `ghcr.io/felsenhower/advent-polyglot:<version>`. `latest` always points to the newest release.
+
+```shell
+$ podman pull ghcr.io/felsenhower/advent-polyglot:latest   # newest release
+$ podman pull ghcr.io/felsenhower/advent-polyglot:0.1.0    # a specific release
+```
+
+(Use `docker pull` if you use Docker.) The generated `polyglot.sh` pins the exact version that created it, so a repository keeps working with the version it was set up with, even after `latest` moves on. To update it, run the init script of the new version again with `--force`, e.g. `curl -LsSf <url of init.sh> | sh -s -- --force`.
 
 ## Solving a puzzle
 
