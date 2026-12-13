@@ -41,13 +41,17 @@ test -f .gitignore
 test ! -e .git
 printf '1\n2\n3\n' > example.txt
 expected=$'0 1\n1 2\n2 3'
-test "$(polyglot puzzle run example.txt)" = "$expected"
+# Every template greets with its language and then prints the numbered lines.
+check_output() {
+    test "$(polyglot puzzle run example.txt)" = "Hello World from $1!"$'\n'"$expected"
+}
+check_output Python
 polyglot puzzle build
 
 # Arbitrary commands run in the puzzle directory.
 polyglot exec uv add toml
 grep -q toml pyproject.toml
-test "$(polyglot puzzle run example.txt)" = "$expected"
+check_output Python
 test -d "$scratch/.polyglot/cache/uv"
 grep -qx '.polyglot/' "$scratch/.gitignore"
 
@@ -59,7 +63,7 @@ test -f .gitignore
 test ! -e .git
 cp ../part1/example.txt .
 polyglot puzzle build
-test "$(polyglot puzzle run example.txt)" = "$expected"
+check_output Rust
 
 # Typst, which has no build step and reads its input through sys.inputs.
 polyglot puzzle init -l typst -d 1 -p 1 ../typst
@@ -67,7 +71,7 @@ cd ../typst
 test -f main.typ
 cp ../part1/example.txt .
 polyglot puzzle build
-test "$(polyglot puzzle run example.txt)" = "$expected"
+check_output Typst
 
 # Bash, which has no build step either.
 polyglot puzzle init -l bash -d 1 -p 1 ../bash
@@ -75,7 +79,7 @@ cd ../bash
 test -f main.sh
 cp ../part1/example.txt .
 polyglot puzzle build
-test "$(polyglot puzzle run example.txt)" = "$expected"
+check_output Bash
 
 # Day and part are inferred from the directory name; without a terminal, confirming is impossible.
 polyglot puzzle init -l py --no-confirm ../day-03-part-2
