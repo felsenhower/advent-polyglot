@@ -61,6 +61,14 @@ cp ../part1/example.txt .
 polyglot puzzle build
 test "$(polyglot puzzle run example.txt)" = "$expected"
 
+# Typst, which has no build step and reads its input through sys.inputs.
+polyglot puzzle init -l typst -d 1 -p 1 ../typst
+cd ../typst
+test -f main.typ
+cp ../part1/example.txt .
+polyglot puzzle build
+test "$(polyglot puzzle run example.txt)" = "$expected"
+
 # Day and part are inferred from the directory name; without a terminal, confirming is impossible.
 polyglot puzzle init -l py --no-confirm ../day-03-part-2
 grep -qx 'day = 3' ../day-03-part-2/meta.toml

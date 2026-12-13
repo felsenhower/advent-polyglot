@@ -21,6 +21,17 @@ def tool_env(root: Path) -> dict[str, str]:
     return {**os.environ, **{name: str(path) for name, path in caches.items()}}
 
 
+def capture(command: Sequence[str], cwd: Path, env: Mapping[str, str]) -> tuple[int, str]:
+    """Run a command, inheriting stderr, and return its exit code and stdout."""
+    try:
+        result = subprocess.run(
+            command, cwd=cwd, env=env, stdout=subprocess.PIPE, text=True
+        )
+    except FileNotFoundError:
+        raise PolyglotError(f"command not found: {command[0]}") from None
+    return result.returncode, result.stdout
+
+
 def run(
     command: Sequence[str],
     cwd: Path,

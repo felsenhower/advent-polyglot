@@ -60,6 +60,7 @@ jobs:
             python3 --version
             gcc --version
             cargo --version
+            typst --version
             make --version
             git --version
           '

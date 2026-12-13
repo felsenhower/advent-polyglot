@@ -10,6 +10,8 @@ from polyglot.errors import PolyglotError
 from polyglot.process import run
 
 InitHook = Callable[[Path, Mapping[str, str]], None]
+# (puzzle directory, absolute input file, repository root, environment) -> exit code
+RunHook = Callable[[Path, Path, Path, Mapping[str, str]], int]
 
 
 def template_dir(name: str) -> Traversable:
@@ -48,15 +50,25 @@ class Language:
     aliases: tuple[str, ...]
     entry_file: str
     # `{input}` is replaced by the absolute path of the input file.
-    run: tuple[str, ...]
+    run: tuple[str, ...] = ()
     build: tuple[str, ...] | None = None
     # Feed the input file on stdin instead of passing its path.
     stdin: bool = False
     # Defaults to copying the language's template directory.
     init: InitHook | None = None
+    # Replaces `run` for languages that need more than a command line.
+    runner: RunHook | None = None
 
     def initialize(self, directory: Path, env: Mapping[str, str]) -> None:
         if self.init:
             self.init(directory, env)
         else:
             _copy_tree(template_dir(self.name), directory)
+
+    def execute(
+        self, directory: Path, input_path: Path, root: Path, env: Mapping[str, str]
+    ) -> int:
+        if self.runner:
+            return self.runner(directory, input_path, root, env)
+        command = [part.replace("{input}", str(input_path)) for part in self.run]
+        return run(command, directory, env, stdin_path=input_path if self.stdin else None)

@@ -56,8 +56,7 @@ def run_puzzle(directory: Path, root: Path, input_name: str) -> int:
         if code != 0:
             return code
 
-    command = [part.replace("{input}", str(input_path)) for part in language.run]
     start = time.monotonic()
-    code = run(command, directory, env, stdin_path=input_path if language.stdin else None)
+    code = language.execute(directory, input_path, root, env)
     print(f"[{language.name}] {time.monotonic() - start:.2f}s", file=sys.stderr)
     return code

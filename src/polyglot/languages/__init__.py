@@ -2,8 +2,9 @@ from polyglot.errors import PolyglotError
 from polyglot.languages.base import Language
 from polyglot.languages.python import PYTHON
 from polyglot.languages.rust import RUST
+from polyglot.languages.typst import TYPST
 
-LANGUAGES: tuple[Language, ...] = (PYTHON, RUST)
+LANGUAGES: tuple[Language, ...] = (PYTHON, RUST, TYPST)
 
 
 def get_language(name: str) -> Language:
