@@ -9,13 +9,37 @@ Solve [Advent of Code](https://adventofcode.com/) puzzles in a variety of [progr
 
 ## Quick Start
 
-Go to the directory in which you want to solve the Advent of Code puzzles. To initialize `polyglot`, simply run:
+Go to the directory in which you want to solve the Advent of Code puzzles. Now run:
 
 ```shell
 $ curl -LsSf https://raw.githubusercontent.com/felsenhower/advent-polyglot/refs/heads/main/init.sh | sh
+$ tree
+.
+├── activate.sh
+├── polyglot.sh
+└── polyglot.toml
+$ source activate.sh
+$ polyglot
+usage: polyglot [-h] [--version] {init,languages,exec,puzzle,challenge} ...
+
+positional arguments:
+  {init,languages,exec,puzzle,challenge}
+    init                set up the current directory
+    languages           list supported languages
+    exec                run a command in the container
+    puzzle              work on the puzzle in the current directory
+    challenge           manage the challenge mode and progress
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
 ```
 
-The script uses `podman` if it is installed and `docker` otherwise. It always pulls the image version that belongs to the script. To use a specific release, take the script from its tag instead:
+Now, you'll probably want to [solve a puzzle](#solving-a-puzzle) or [set up a challenge](#challenges).
+
+## Advanced usage.
+
+The automatic `init.sh` script that is used in the example above uses `podman` if it is installed and `docker` otherwise. It always pulls the image version that belongs to the script. To use a specific release, take the script from its tag instead:
 
 ```shell
 $ curl -LsSf https://raw.githubusercontent.com/felsenhower/advent-polyglot/refs/tags/v0.1.0/init.sh | sh
