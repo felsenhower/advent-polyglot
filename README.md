@@ -107,10 +107,12 @@ If you want to modify the image and build it locally, you can do that:
 ```shell
 $ git clone https://github.com/felsenhower/advent-polyglot.git
 $ cd advent-polyglot
-$ podman build --file docker/Dockerfile --tag polyglot:dev .
+$ make image
 ```
 
-(Or use `docker build` with the same arguments.) The tag `polyglot:dev` is what `polyglot init` pins into the generated `polyglot.sh` by default, so no build arguments are needed.
+This requires `Make`, `m4`, and a Docker-compatible container engine. Run `make image ENGINE=docker` if you want to use `docker` instead of `podman`.
+
+The tag `polyglot:dev` is what `polyglot init` pins into the generated `polyglot.sh` by default, so no build arguments are needed.
 
 Next, modify the command from the [Quick Start](#quick-start) to use your locally built image:
 
