@@ -99,6 +99,7 @@ With `mangle_lock = true` (or `polyglot challenge mangle`), `polyglot.lock` is b
 
 - Python
 - Rust
+- Typst
 
 ## Building the Container Locally
 
